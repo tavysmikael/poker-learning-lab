@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Poker Lab",
+    "slug": "poker-learning-lab",
+    "scheme": "pokerlab",
+    "version": "1.0.0",
+    "userInterfaceStyle": "dark",
+    "ios": { "bundleIdentifier": "com.tavysmikael.pokerlab", "supportsTablet": true },
+    "android": { "package": "com.tavysmikael.pokerlab" },
+    "web": { "bundler": "metro", "output": "single", "lang": "pt-BR", "themeColor": "#101211" },
+    "plugins": ["expo-router"]
+  }
+}
