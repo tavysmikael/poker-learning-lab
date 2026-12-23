@@ -12,6 +12,7 @@ test('guia, lição persistente e mão guiada com retorno à mesa', async ({ pag
   await expect(page.getByText('Correto! Dois pares vencem um par.')).toBeVisible();
   if (process.env.POKER_CAPTURE_DIR) await page.screenshot({ path: process.env.POKER_CAPTURE_DIR + '/maos.png' });
   await page.getByRole('button', { name: 'Ir para a mesa' }).click();
+  if (process.env.POKER_CAPTURE_DIR) await page.screenshot({ path: process.env.POKER_CAPTURE_DIR + '/mesa.png' });
   await page.getByRole('button', { name: 'Pagar 1' }).click();
   await expect(page.getByText('Flop · Sua vez')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Você · 38 fichas' })).toBeVisible();
@@ -34,7 +35,7 @@ test('guia, lição persistente e mão guiada com retorno à mesa', async ({ pag
     await page.getByRole('heading', { name: 'Showdown' }).scrollIntoViewIfNeeded();
     await page.screenshot({ path: process.env.POKER_CAPTURE_DIR + '/showdown.png' });
   }
-  await page.getByText('Aprender', { exact: true }).first().click();
+  await page.getByRole('link', { name: 'Aprender', exact: true }).click();
   await expect(page.getByText('0 de 8 lições concluídas')).toBeVisible();
   await page.getByRole('button', { name: 'Ambos os jogadores' }).click();
   await expect(page.getByText('1 de 8 lições concluídas')).toBeVisible();
@@ -64,4 +65,40 @@ test('layout estreito permite jogar e consultar o guia pelo teclado', async ({ p
   await page.keyboard.press('Enter');
   await expect(page.getByText('Flop · Sua vez')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Passar' })).toBeVisible();
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  const profile = page.getByRole('link', { name: 'Perfil e histórico' });
+  await profile.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Entrar no perfil local' })).toBeVisible();
+});
+
+test('perfil local mantém histórico após reiniciar e separa jogadores', async ({ page }) => {
+  await page.goto('/perfil');
+  const enter = async (name: string) => {
+    await page.getByRole('textbox', { name: 'Nome do perfil' }).fill(name);
+    await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+  };
+  await enter('Aluno');
+  await page.getByRole('link', { name: 'Jogar', exact: true }).click();
+  await page.getByRole('button', { name: 'Pagar 1' }).click();
+  for (let street = 0; street < 3; street++) {
+    await page.getByRole('button', { name: 'Passar', exact: true }).click();
+  }
+  await page.getByRole('link', { name: 'Perfil e histórico' }).click();
+  await expect(page.getByRole('heading', { name: 'Derrota · 4 fichas' })).toBeVisible();
+  await expect(page).toHaveURL(/\/perfil$/);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Derrota · 4 fichas' })).toHaveCount(1);
+  await page.getByRole('button', { name: 'Ver ações da mão 1' }).click();
+  await expect(page.getByText('Você: pagou 1', { exact: true })).toBeVisible();
+  if (process.env.POKER_CAPTURE_DIR) await page.screenshot({ path: process.env.POKER_CAPTURE_DIR + '/historico.png' });
+  await page.getByRole('button', { name: 'Sair do perfil' }).click();
+  await enter('Outra pessoa');
+  await expect(page.getByText('Nenhuma mão salva neste perfil.')).toBeVisible();
+  await page.getByRole('button', { name: 'Sair do perfil' }).click();
+  await enter('Aluno');
+  await expect(page.getByRole('heading', { name: 'Derrota · 4 fichas' })).toHaveCount(1);
 });

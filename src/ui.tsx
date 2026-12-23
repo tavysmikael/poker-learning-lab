@@ -3,8 +3,8 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-n
 import { cardText, type Card } from './cards.ts';
 
 export const color = {
-  background: '#101211', surface: '#1b1e1c', border: '#353d37', felt: '#142c23',
-  text: '#f3f5ee', muted: '#b9c8bf', accent: '#d5f780', ink: '#14200d',
+  background: '#080808', surface: '#111111', border: '#2d2b29', felt: '#0b3028',
+  text: '#f3f5ee', muted: '#bfb7ae', accent: '#fac19c', ink: '#261309',
 };
 
 export function Page({ children, footer }: { children: ReactNode; footer?: ReactNode }) {

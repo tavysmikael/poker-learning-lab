@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Platform, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { Platform, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ranks } from '../src/cards';
 import { guide } from '../src/guide';
@@ -39,6 +39,7 @@ function Result({ table }: { table: Table }) {
 export default function Play() {
   const { game, play, start } = useGame();
   const { table, mode } = game;
+  const pot = table.result?.amount ?? table.pot + table.bets[0] + table.bets[1];
   const [tip, setTip] = useState(false);
   const [amount, setAmount] = useState('');
   const [amountError, setAmountError] = useState(false);
@@ -77,23 +78,29 @@ export default function Play() {
     {actions.fold && <Button label="Desistir" onPress={() => submit({ kind: 'fold' })} />}
   </>;
   return <Page footer={compact && quickActions && <View style={[styles.row, local.dock]}>{quickActions}</View>}>
-    <Title>Jogar</Title>
-    <View style={styles.row}>
-      <Button label="Mesa guiada" selected={mode === 'guided'} onPress={() => { if (mode !== 'guided') switchMode('guided'); }} />
-      <Button label="Partida livre" selected={mode === 'free'} onPress={() => { if (mode !== 'free') switchMode('free'); }} />
-      <Button label="Abrir guia de mãos" onPress={() => router.navigate('/maos')} />
-    </View>
+    <Title>{mode === 'guided' ? 'Mesa guiada' : 'Partida livre'}</Title>
     <View style={wide ? local.columns : local.stacked}>
       <View style={local.main}>
-        {!table.result && <Copy live>{table.street} · Sua vez</Copy>}
-        <View style={local.table}>
-          <Heading>Bot · {table.stacks[1]} fichas</Heading>
-          <CardRow cards={table.result?.hands ? table.holes[1] : []} capacity={2} />
-          <Heading>{table.street} · Pote {table.result?.amount ?? table.pot + table.bets[0] + table.bets[1]}</Heading>
-          <CardRow cards={table.board} capacity={5} />
-          <Heading>Você · {table.stacks[0]} fichas</Heading>
-          <CardRow cards={table.holes[0]} />
-          <Copy>Botão: {table.button === 0 ? 'você' : 'bot'} · Blinds: 1 / 2</Copy>
+        <View style={[local.table, compact && local.compactTable]}>
+          <View style={local.seat}>
+            <Heading>Bot · {table.stacks[1]} fichas</Heading>
+            <CardRow cards={table.result?.hands ? table.holes[1] : []} capacity={2} />
+          </View>
+          <View style={local.center}>
+            <View style={local.pot}>
+              <View style={local.chip} /><Text style={local.potText}>Pote · {pot}</Text>
+            </View>
+            <CardRow cards={table.board} capacity={5} />
+            <Copy live>{table.result ? table.street : table.street + ' · Sua vez'}</Copy>
+          </View>
+          <View style={local.seat}>
+            <CardRow cards={table.holes[0]} />
+            <Heading>Você · {table.stacks[0]} fichas</Heading>
+          </View>
+        </View>
+        <View style={local.tableInfo}>
+          <Copy>Botão: {table.button === 0 ? 'você' : 'bot'} · Blinds 1 / 2</Copy>
+          <Button label="Abrir guia de mãos" onPress={() => router.navigate('/maos')} />
         </View>
         {!table.result && <Panel>
           <Heading>{compact ? 'Apostas e ajuda' : 'Sua decisão'}</Heading>
@@ -137,6 +144,16 @@ const local = StyleSheet.create({
   side: { width: 260 },
   dock: { backgroundColor: color.background, borderTopColor: color.border, borderTopWidth: 1,
     justifyContent: 'flex-end', paddingHorizontal: 16, paddingVertical: 8 },
-  table: { backgroundColor: color.felt, borderColor: '#446c55', borderWidth: 1, borderRadius: 24, padding: 18, gap: 8 },
+  table: { backgroundColor: color.felt, borderColor: '#292421', borderWidth: 12, borderRadius: 144,
+    paddingHorizontal: 14, paddingVertical: 14, alignItems: 'center', gap: 16,
+    ...(Platform.OS === 'web' ? { boxShadow: 'inset 0 0 0 2px #556047, inset 0 0 62px #031611, 0 16px 48px #000' } : {}) },
+  compactTable: { borderRadius: 70, borderWidth: 6, paddingHorizontal: 2, gap: 10 },
+  seat: { alignItems: 'center', padding: 6, gap: 5 },
+  center: { alignItems: 'center', gap: 10 },
+  pot: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#041a16',
+    borderRadius: 22, borderWidth: 1, borderColor: '#547563', paddingVertical: 6, paddingHorizontal: 14 },
+  potText: { color: '#fff5de', fontSize: 15, fontWeight: '800' },
+  chip: { width: 16, height: 16, borderRadius: 8, borderWidth: 3, borderStyle: 'dashed', borderColor: '#f8d5b3', backgroundColor: '#985243' },
+  tableInfo: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   input: { color: color.text, fontSize: 17, borderColor: color.muted, borderWidth: 1, padding: 10, borderRadius: 10, minWidth: 68, minHeight: 48 },
 });
