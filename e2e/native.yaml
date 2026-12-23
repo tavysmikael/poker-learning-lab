@@ -17,16 +17,13 @@ appId: com.tavysmikael.pokerlab
 - tapOn: Menu
 - tapOn: Mesa guiada
 - assertVisible: "Pré-flop · Sua vez"
-- scrollUntilVisible:
-    element: Abrir guia de mãos
-    direction: DOWN
-- tapOn: Abrir guia de mãos
+- tapOn: Mãos
 - tapOn: Dois pares vencem
 - assertVisible: "Correto! Dois pares vencem um par."
 - tapOn: Ir para a mesa
 - tapOn: Pagar 1
 - assertVisible: "Flop · Sua vez"
-- tapOn: Abrir guia de mãos
+- tapOn: Mãos
 - tapOn: Ir para a mesa
 - assertVisible: "Flop · Sua vez"
 - assertVisible: "Você · 38 fichas"
