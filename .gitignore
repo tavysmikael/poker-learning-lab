@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+playwright-report/
+test-results/
+.DS_Store
+*.apk
