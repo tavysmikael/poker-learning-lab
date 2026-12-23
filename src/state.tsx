@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { act, advanceBot, deal, guided, type Action, type Table } from './poker.ts';
+import { ProfileProvider, useProfile } from "./profile";
 
 type Mode = 'guided' | 'free';
 interface Game { mode: Mode; table: Table }
@@ -46,6 +47,15 @@ function ProgressProvider({ children }: { children: ReactNode }) {
 
 function GameProvider({ children }: { children: ReactNode }) {
   const [game, setGame] = useState(initial);
+  const { record } = useProfile();
+  const recorded = useRef<Table | undefined>(undefined);
+  useEffect(() => {
+    const { table, mode } = game;
+    if (!table.result || recorded.current === table) return;
+    recorded.current = table;
+    record({ id: Date.now() + "-" + Math.random().toString(36).slice(2), at: new Date().toISOString(),
+      mode, winner: table.result.winner, pot: table.result.amount, log: table.log });
+  }, [game, record]);
   function start(mode: Mode, next = false) {
     setGame(previous => {
       if (mode === 'guided') return initial();
@@ -70,7 +80,7 @@ function GameProvider({ children }: { children: ReactNode }) {
 }
 
 export function LabProvider({ children }: { children: ReactNode }) {
-  return <ProgressProvider><GameProvider>{children}</GameProvider></ProgressProvider>;
+  return <ProgressProvider><ProfileProvider><GameProvider>{children}</GameProvider></ProfileProvider></ProgressProvider>;
 }
 
 export function useProgress() {

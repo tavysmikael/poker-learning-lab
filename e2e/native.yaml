@@ -1,0 +1,44 @@
+appId: com.tavysmikael.pokerlab
+---
+- launchApp:
+    stopApp: true
+- tapOn: Menu
+- tapOn: Perfil e histórico
+- tapOn:
+    text: Sair do perfil
+    optional: true
+- tapOn: Nome do perfil
+- inputText: Aceite local
+- hideKeyboard
+- tapOn:
+    text: Entrar
+    optional: true
+- assertVisible: Aceite local
+- tapOn: Menu
+- tapOn: Mesa guiada
+- assertVisible: "Pré-flop · Sua vez"
+- tapOn: Mãos
+- tapOn: Dois pares vencem
+- assertVisible: "Correto! Dois pares vencem um par."
+- tapOn: Ir para a mesa
+- tapOn: Pagar 1
+- assertVisible: "Flop · Sua vez"
+- tapOn: Mãos
+- tapOn: Ir para a mesa
+- assertVisible: "Flop · Sua vez"
+- assertVisible: "Você · 38 fichas"
+- tapOn: Passar
+- assertVisible: "Turn · Sua vez"
+- tapOn: Passar
+- assertVisible: "River · Sua vez"
+- tapOn: Passar
+- scrollUntilVisible:
+    element: "O bot venceu · 4 fichas no pote"
+    direction: DOWN
+- assertVisible: "O bot venceu · 4 fichas no pote"
+- takeScreenshot: showdown
+- stopApp
+- launchApp
+- tapOn: Menu
+- tapOn: Perfil e histórico
+- assertVisible: "Derrota · 4 fichas"

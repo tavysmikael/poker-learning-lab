@@ -3,8 +3,8 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-n
 import { cardText, type Card } from './cards.ts';
 
 export const color = {
-  background: '#101211', surface: '#1b1e1c', border: '#353d37', felt: '#142c23',
-  text: '#f3f5ee', muted: '#b9c8bf', accent: '#d5f780', ink: '#14200d',
+  background: '#080808', surface: '#111111', border: '#2d2b29', felt: '#0b3028',
+  text: '#f3f5ee', muted: '#bfb7ae', accent: '#fac19c', ink: '#261309',
 };
 
 export function Page({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
@@ -27,15 +27,15 @@ export function Copy({ children, live }: { children: ReactNode; live?: boolean }
 export function Panel({ children }: { children: ReactNode }) {
   return <View style={styles.panel}>{children}</View>;
 }
-export function Button({ label, onPress, primary = false, selected }: {
-  label: string; onPress: () => void; primary?: boolean; selected?: boolean;
+export function Button({ label, onPress, primary = false, selected, icon }: {
+  label: string; onPress: () => void; primary?: boolean; selected?: boolean; icon?: string;
 }) {
   const [focused, setFocused] = useState(false);
-  return <Pressable accessibilityRole="button" accessibilityState={{ selected }}
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected }}
     onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} onPress={onPress}
     style={({ pressed }) => [styles.button, (primary || selected) && styles.primary,
       focused && styles.focused, pressed && styles.pressed]}>
-    <Text style={[styles.buttonText, (primary || selected) && styles.primaryText]}>{label}</Text>
+    <Text style={[styles.buttonText, (primary || selected) && styles.primaryText]}>{icon ?? label}</Text>
   </Pressable>;
 }
 const suitNames = { '♠': 'espadas', '♥': 'copas', '♦': 'ouros', '♣': 'paus' };
