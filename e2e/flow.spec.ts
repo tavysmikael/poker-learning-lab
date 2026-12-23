@@ -12,7 +12,10 @@ test('guia, lição persistente e mão guiada com retorno à mesa', async ({ pag
   await expect(page.getByText('Correto! Dois pares vencem um par.')).toBeVisible();
   if (process.env.POKER_CAPTURE_DIR) await page.screenshot({ path: process.env.POKER_CAPTURE_DIR + '/maos.png' });
   await page.getByRole('button', { name: 'Ir para a mesa' }).click();
-  if (process.env.POKER_CAPTURE_DIR) await page.screenshot({ path: process.env.POKER_CAPTURE_DIR + '/mesa.png' });
+  if (process.env.POKER_CAPTURE_DIR) {
+    await expect(page.getByRole('heading', { name: 'Mesa guiada', exact: true })).toBeVisible();
+    await page.screenshot({ path: process.env.POKER_CAPTURE_DIR + '/mesa.png' });
+  }
   await page.getByRole('button', { name: 'Pagar 1' }).click();
   await expect(page.getByText('Flop · Sua vez')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Você · 38 fichas' })).toBeVisible();
