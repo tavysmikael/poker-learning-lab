@@ -24,13 +24,14 @@ O checksum foi **7.835** em ambas as versões do avaliador. A otimização subst
 - [Guia e comparação (Web)](capturas/maos.png)
 - [Showdown (Web)](capturas/showdown.png)
 - [Mesa redesenhada (Web)](capturas/mesa.png)
+- [Navegação inferior e controles (Web estreita)](capturas/mesa-mobile.png)
 - [Histórico salvo (Web)](capturas/historico.png)
 - [Showdown (simulador iOS)](capturas/ios-showdown.png)
 - [Showdown (emulador Android)](capturas/android-showdown.png)
 
 | Plataforma | Build | Execução confirmada |
 | --- | --- | --- |
-| Web, Chromium | Export de produção | 3 testes: fluxo guiado, teclado e menu estreito, persistência e separação dos perfis. |
+| Web, Chromium | Export de produção | 4 testes: fluxo guiado, teclado e menu estreito, persistência e separação dos perfis, e confirmação de apostas com valores válidos. |
 | Android 16, AVD `nitida_api36` (~2,4 GiB de RAM no convidado) | Release local ARM64, JavaScript embutido | Maestro: perfil, comparação, retorno no flop, showdown e recuperação após reinício. O APK `debugOptimized` também foi gerado, mas o fluxo completo foi executado com o Release. |
 | iPhone 18 Pro, iOS 27.3 simulado | Release do Xcode | Mesmo fluxo Maestro até a recuperação do histórico após reiniciar. |
 

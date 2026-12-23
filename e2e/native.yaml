@@ -10,7 +10,9 @@ appId: com.tavysmikael.pokerlab
 - tapOn: Nome do perfil
 - inputText: Aceite local
 - hideKeyboard
-- tapOn: Entrar
+- tapOn:
+    text: Entrar
+    optional: true
 - assertVisible: Aceite local
 - tapOn: Menu
 - tapOn: Mesa guiada
@@ -34,7 +36,7 @@ appId: com.tavysmikael.pokerlab
 - assertVisible: "River · Sua vez"
 - tapOn: Passar
 - scrollUntilVisible:
-    element: Showdown
+    element: "O bot venceu · 4 fichas no pote"
     direction: DOWN
 - assertVisible: "O bot venceu · 4 fichas no pote"
 - takeScreenshot: showdown

@@ -54,6 +54,9 @@ test('layout estreito permite jogar e consultar o guia pelo teclado', async ({ p
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/jogar');
   const pay = page.getByRole('button', { name: 'Pagar 1' });
+  await expect(pay).toBeInViewport();
+  await expect(page.getByRole('link', { name: 'Mãos', exact: true })).toBeInViewport();
+  if (process.env.POKER_CAPTURE_DIR) await page.screenshot({ path: process.env.POKER_CAPTURE_DIR + '/mesa-mobile.png' });
   await pay.focus();
   await expect(pay).toBeFocused();
   await expect(pay).toHaveCSS('outline-width', '2px');
@@ -90,7 +93,7 @@ test('perfil local mantém histórico após reiniciar e separa jogadores', async
   for (let street = 0; street < 3; street++) {
     await page.getByRole('button', { name: 'Passar', exact: true }).click();
   }
-  await page.getByRole('link', { name: 'Perfil e histórico' }).click();
+  await page.getByRole('link', { name: 'Perfil', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Derrota · 4 fichas' })).toBeVisible();
   await expect(page).toHaveURL(/\/perfil$/);
   await page.reload();
@@ -104,4 +107,22 @@ test('perfil local mantém histórico após reiniciar e separa jogadores', async
   await page.getByRole('button', { name: 'Sair do perfil' }).click();
   await enter('Aluno');
   await expect(page.getByRole('heading', { name: 'Derrota · 4 fichas' })).toHaveCount(1);
+});
+
+test('mesa explica a rodada e só aposta após confirmar um valor válido', async ({ page }) => {
+  await page.goto('/jogar');
+  await expect(page.getByText('Falta 1 ficha. Pague para continuar ou desista.')).toBeVisible();
+  await page.getByRole('button', { name: 'Aumentar', exact: true }).click();
+  const amount = page.getByRole('textbox', { name: 'Valor total da aposta nesta rodada' });
+  await amount.fill('3');
+  await page.getByRole('button', { name: 'Confirmar' }).click();
+  await expect(page.getByText(/Valor inválido/)).toBeVisible();
+  await expect(page.getByText('Pré-flop · Sua vez')).toBeVisible();
+  await page.getByRole('button', { name: 'All-in' }).click();
+  await expect(amount).toHaveValue('40');
+  await expect(page.getByText('Pré-flop · Sua vez')).toBeVisible();
+  await page.getByRole('button', { name: 'Mínimo' }).click();
+  await page.getByRole('button', { name: 'Confirmar' }).click();
+  await expect(page.getByText('Flop · Sua vez')).toBeVisible();
+  await expect(page.getByText('Você pode passar sem gastar fichas.')).toBeVisible();
 });

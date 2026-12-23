@@ -5,7 +5,7 @@ Jogo educativo de Texas Hold’em em português do Brasil. Aprenda no seu ritmo 
 | Área | O que você pode fazer |
 | --- | --- |
 | **Aprender** | Oito lições curtas, feedback imediato e desafios de melhores cinco cartas, desempate e ações válidas. |
-| **Jogar** | Mão guiada reproduzível com dicas, partida livre com baralho embaralhado e explicação no showdown. |
+| **Jogar** | Mão guiada com as quatro rodadas marcadas, ações fixas abaixo da mesa e explicação no showdown. Partida livre com baralho embaralhado no menu lateral. |
 | **Perfil e histórico** | Entre por nome no dispositivo e consulte as últimas 100 mãos de cada perfil. |
 | **Mãos** | Ranking crescente com dez exemplos, desempates e destaque das cinco cartas válidas. Pode ser aberto durante uma mão. |
 
@@ -67,6 +67,8 @@ A [CI](.github/workflows/ci.yml) também gera o pacote Web. O [fluxo Playwright]
 Com o APK Release instalado no Android ou com o app iOS no simulador, use `maestro test e2e/native.yaml`. O fluxo salva uma mão no perfil de teste e reinicia o app para verificar o histórico.
 
 ## Demonstração em três minutos
+
+Use **☰** no canto superior esquerdo para abrir o menu lateral e alternar os tipos de mesa. A barra flutuante inferior dá acesso a Aprender, Jogar, Mãos e Perfil. Na mesa, **Pagar** mostra o custo, **Passar** não gasta fichas e **Apostar/Aumentar** abre o editor antes de enviar. O atalho **All-in** só seleciona o valor; é preciso confirmar.
 
 1. **0:00–0:50 · Mãos.** Percorra o ranking do mais fraco ao mais forte. Abra **Explorar Sequência** para mostrar o ás baixo e as cinco cartas destacadas. Compare **um par** com **dois pares**.
 2. **0:50–1:30 · Aprender.** Abra **Desafio: desempate**, selecione a primeira mão e explique por que o ás vence a dama. Mostre como o feedback identifica o kicker, em vez de apenas informar acerto.

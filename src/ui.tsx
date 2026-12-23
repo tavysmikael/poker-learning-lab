@@ -27,15 +27,15 @@ export function Copy({ children, live }: { children: ReactNode; live?: boolean }
 export function Panel({ children }: { children: ReactNode }) {
   return <View style={styles.panel}>{children}</View>;
 }
-export function Button({ label, onPress, primary = false, selected }: {
-  label: string; onPress: () => void; primary?: boolean; selected?: boolean;
+export function Button({ label, onPress, primary = false, selected, icon }: {
+  label: string; onPress: () => void; primary?: boolean; selected?: boolean; icon?: string;
 }) {
   const [focused, setFocused] = useState(false);
-  return <Pressable accessibilityRole="button" accessibilityState={{ selected }}
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected }}
     onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} onPress={onPress}
     style={({ pressed }) => [styles.button, (primary || selected) && styles.primary,
       focused && styles.focused, pressed && styles.pressed]}>
-    <Text style={[styles.buttonText, (primary || selected) && styles.primaryText]}>{label}</Text>
+    <Text style={[styles.buttonText, (primary || selected) && styles.primaryText]}>{icon ?? label}</Text>
   </Pressable>;
 }
 const suitNames = { '♠': 'espadas', '♥': 'copas', '♦': 'ouros', '♣': 'paus' };
